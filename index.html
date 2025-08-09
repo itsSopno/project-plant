@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+ <link href="tailwind.css" rel="stylesheet"></head>
+<link href="https://fonts.googleapis.com/css2?family=Sarina&display=swap" rel="stylesheet">
+<title>Plant Shop</title>
+<style>
+  body{
+     font-family: "Sarina", cursive;
+  font-weight: 400;
+  font-style: normal;
+  }
+  /* Reset & Font */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  body {
+    background-color: black;
+    color: #222;
+     font-family: "Sarina", cursive;
+  font-weight: 400;
+  font-style: normal;
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+     
+  
+  }
+
+  .logo img {
+    width: 30px;
+    height: 30px;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s ease;
+     font-family: "Sarina", cursive;
+  font-weight: 400;
+  font-style: normal;
+  }
+
+  nav a:hover {
+    color: #4CAF50;
+  }
+
+  nav a.active {
+    color: green;
+  }
+
+  .signin-btn {
+    background-color: green;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s ease;
+     font-family: "Sarina", cursive;
+  font-weight: 400;
+  font-style: normal;
+     
+  }
+
+  .signin-btn:hover {
+    background-color: #2e7d32;
+  }
+
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    height: 3px;
+    background: #333;
+    margin: 5px 0;
+    width: 25px;
+  }
+
+  /* Hero Section */
+  .section {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 50px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .text-content {
+    max-width: 500px;
+  }
+
+  h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #fff;
+     font-family: "Sarina", cursive;
+  font-weight: 400;
+  font-style: normal;
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    color: #fff;
+    font-family: "Sarina", cursive;
+  font-weight: 400;
+  font-style: normal;
+  }
+  .shop-btn {
+    background-color: #4CAF50;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    margin-bottom: 20px;
+    transition: background 0.3s ease, transform 0.3s ease;
+      font-family: "Sarina", cursive;
+  font-weight: 400;
+  font-style: normal;
+  }
+
+  .shop-btn:hover {
+    background-color: #2e7d32;
+    transform: translateY(-2px);
+  }
+
+  .community-text {
+    font-size: 15px;
+    color: #2e7d32;
+      font-family: "Sarina", cursive;
+  font-weight: 400;
+  font-style: normal;
+  }
+
+  .plant-image {
+    max-width: 400px;
+    width: 100%;
+  }
+
+  /* Product Grid */
+  .mid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 50px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .card {
+    padding: 15px;
+    text-align: center;
+   
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .card img {
+    width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+    border-radius: 6px;
+    transition: transform 0.3s ease;
+  }
+
+  .card img:hover {
+    transform: scale(1.05);
+  }
+
+  .card h3 {
+    margin: 10px 0 5px;
+    font-size: 18px;
+    font-weight: 600;
+    color: forestgreen;
+      font-family: "Sarina", cursive;
+  font-weight: 400;
+  font-style: normal;
+  }
+
+  .card p.price {
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: forestgreen;
+       font-family: "Sarina", cursive;
+  font-weight: 400;
+  font-style: normal;
+  }
+
+   .card button {
+    background-color: forestgreen;
+    color: white;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 9px;
+    transition: background 0.3s ease;
+  }
+
+  .card button:hover {
+    background-color: white;
+    color: #222;
+  }
+  /* mid-2{} */
+   .mid-cards {
+        display: flex;
+        gap: 20px;
+        max-width: 1200px;
+        margin: auto;
+        padding-bottom: 90px;
+    }
+    .mid-card {
+        flex: 1;
+        height: 377px;
+        border-radius: 10px;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+        overflow: hidden;
+        color: white;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    /* Dark overlay for readability */
+    .mid-card::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.3);
+        z-index: 1;
+    }
+    .mid-card-content {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: 100%;
+        padding: 20px;
+    }
+    .mid-card h2 {
+        font-size: 24px;
+        margin-bottom: 15px;
+        line-height: 1.3;
+          font-family: "Sarina", cursive;
+  font-weight: 400;
+  font-style: normal;
+    }
+    .mid-card button {
+        background: black;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: background 0.3s ease;
+        align-self: flex-start; 
+       font-family: "Sarina", cursive;
+  font-weight: 400;
+  font-style: normal;
+    }
+    .mid-card button:hover {
+        background: #333;
+    }
+    .im-4{
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding-top: 10px;
+      gap: px;
+    }
+    /* .5th{
+    } */
+     .th-i{
+      display: flex;
+      text-align: center;
+      padding-left: 50px;
+      padding-right: 50px;
+      align-items: center;
+           margin-top: 24px;
+  font-size: 19px;
+ font-family: "Sarina", cursive;
+  font-weight: 400;
+  font-style: normal;
+     }
+     .th-p{
+      color: forestgreen;
+        margin-top: 24px;
+  font-size: 19px;
+   font-family: "Sarina", cursive;
+  font-weight: 400;
+  font-style: normal;
+     }
+     .h3-p{
+      text-align: center;
+       font-family: "Sarina", cursive;
+  font-weight: 400;
+  font-style: normal;
+     }
+  /* Responsive Design */
+  @media (max-width: 992px) {
+    .mid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .mid{
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .section {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .plant-image {
+      margin-top: 30px;
+    }
+
+    nav {
+      position: absolute;
+      top: 60px;
+      left: 0;
+      width: 100%;
+      background: white;
+      flex-direction: column;
+      align-items: center;
+      display: none;
+    }
+
+    nav.open {
+      display: flex;
+    }
+
+    .menu-toggle {
+      display: flex;
+    }
+    .mid-range{
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      padding-left: 0%;
+      padding-right: 0%;
+    }
+      .mid-cards {
+            flex-direction: column;
+        }
+        .mid-card {
+            height: 250px;
+        }
+  }
+
+  @media (max-width: 480px) {
+    .mid {
+      grid-template-columns: 1fr;
+    }
+     .mid-cards {
+            flex-direction: column;
+        }
+        .mid-card {
+            height: 250px;
+        }
+   
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <img src="https://cdn-icons-png.flaticon.com/512/2909/2909592.png" alt="Logo" />
+  </div>
+
+  <div class="menu-toggle" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <nav id="navLinks">
+    <a href="#" class="active">Home</a>
+    <a href="#">Plant Collection</a>
+    <a href="#">About Us</a>
+    <a href="#">Contact Us</a>
+  </nav>
+
+  <a href="#" class="signin-btn">Sign in</a>
+</header>
+
+<section class="section">
+  <div class="text-content">
+    <h1>Design and Build Your Unique Mini Ecosystem</h1>
+    <p>Learn the art of combining plants, soil, and decorative elements to craft a thriving, self-sustaining ecosystem.</p>
+    <a href="#" class="shop-btn">Shop Now</a>
+    <div class="community-text">
+      Join Our Community to know more<br>
+      We are waiting for you!
+    </div>
+  </div>
+
+  <div>
+    <img src="tree_1 1.png" alt="Plant" class="plant-image">
+  </div>
+</section>
+
+<section class="mid">
+  <div class="card">
+    <img src="Bonsai.png" alt="Bonsai">
+    <h3>Bonsai Plant</h3>
+    <p class="price">20 USD</p>
+   
+  </div>
+  <div class="card">
+    <img src="Cactus.png" alt="Cactus">
+    <h3>Cactus Plant</h3>
+    <p class="price">20 USD</p>
+    
+  </div>
+  <div class="card">
+    <img src="Outdor Plant 1.png" alt="Outdoor Plant">
+    <h3>Outdoor Plant</h3>
+    <p class="price">20 USD</p>
+   
+  </div>
+  <div class="card">
+    <img src="Bonsai.png" alt="Bonsai">
+    <h3>Bonsai Plant</h3>
+    <p class="price">20 USD</p>
+    
+  </div>
+  <div class="card">
+    <img src="Cactus.png" alt="Cactus">
+    <h3>Cactus Plant</h3>
+    <p class="price">20 USD</p>
+    
+  </div>
+  <div class="card">
+    <img src="2ccc5e969eac857e90c16857ae2651a5e2947948.png" alt="Outdoor Plant">
+    <h3>Outdoor Plant</h3>
+    <p class="price">20 USD</p>
+   
+  </div>
+</section>
+<div class="mid-cards">
+    <div class="mid-card" style="background-image: url('8364c536c001aaa8ddaa1fb0edc5dfba94c81ce5.png');">
+        <div class="mid-card-content">
+            <h2>The Ultimate Guide to Low-Maintenance Houseplants</h2>
+            <button>Shop Now</button>
+        </div>
+    </div>
+    <div class="mid-card" style="background-image: url('0523aabb5c263fa89b2f8a23094fd9d9544f3d2d.png');">
+        <div class="mid-card-content">
+            <h2>Best Plants for Improving Air Quality in Your Home</h2>
+            <button>Shop Now</button>
+            <div class="im-4">
+              <img src="4ab47c403fc0d06b51a3b94764eb0a04-removebg-preview 1.png" width="50px">
+            </div>
+        </div>
+    </div>
+</div>
+<section class="th-i">
+  <p class="th-p">
+    Plants are essential to life on Earth, providing us with oxygen, food, and beauty. They come in many shapes and sizes, from tiny mosses to towering trees, and play a vital role in maintaining the balance of nature. Through photosynthesis, plants convert sunlight into energy, helping sustain both humans and animals. Beyond their practical benefits, plants bring peace, color, and freshness to our surroundings, making our world more vibrant and alive.
+  </p>
+</section>
+<section class="h3-p">
+  <h1>More</h1>
+</section>
+<script>
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+</script>
+</body>
+</html>

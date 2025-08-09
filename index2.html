@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mid Range Cards</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f7f7f7;
+        padding: 20px;
+    }
+    .mid-cards {
+        display: flex;
+        gap: 20px;
+        max-width: 1200px;
+        margin: auto;
+    }
+    .mid-card {
+        flex: 1;
+        height: 377px;
+        border-radius: 10px;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+        overflow: hidden;
+        color: white;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    /* Dark overlay for readability */
+    .mid-card::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.3);
+        z-index: 1;
+    }
+    .mid-card-content {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: 100%;
+        padding: 20px;
+    }
+    .mid-card h2 {
+        font-size: 24px;
+        margin-bottom: 15px;
+        line-height: 1.3;
+    }
+    .mid-card button {
+        background: black;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: background 0.3s ease;
+        align-self: flex-start; /* Keep left aligned */
+    }
+    .mid-card button:hover {
+        background: #333;
+    }
+    /* Responsive for mobile */
+    @media (max-width: 768px) {
+        .mid-cards {
+            flex-direction: column;
+        }
+        .mid-card {
+            height: 250px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="mid-cards">
+    <div class="mid-card" style="background-image: url('plant1.jpg');">
+        <div class="mid-card-content">
+            <h2>The Ultimate Guide to Low-Maintenance Houseplants</h2>
+            <button>Shop Now</button>
+        </div>
+    </div>
+    <div class="mid-card" style="background-image: url('plant2.jpg');">
+        <div class="mid-card-content">
+            <h2>Best Plants for Improving Air Quality in Your Home</h2>
+            <button>Shop Now</button>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
